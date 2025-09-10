@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engenharia Residencial Profissional</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Roboto',sans-serif; line-height:1.6; color:#333; background:#f7f9fc; }
+
+header {
+  background:linear-gradient(90deg,#1e88e5,#1565c0);
+  color:white;
+  padding:15px 20px;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 4px 8px rgba(0,0,0,0.1);
+}
+header h1 { font-family:'Montserrat',sans-serif; font-size:1.8rem; letter-spacing:1px; }
+
+nav ul { display:flex; list-style:none; }
+nav ul li { margin-left:20px; }
+nav ul li a { color:white; text-decoration:none; font-weight:bold; transition:color 0.3s; }
+nav ul li a:hover { color:#ffeb3b; }
+
+.menu-toggle { display:none; flex-direction:column; cursor:pointer; }
+.menu-toggle span { width:25px; height:3px; background:white; margin:4px 0; transition:0.4s; }
+
+/* WhatsApp botões com ícone e pulso */
+.whatsapp-top, .whatsapp-button, .whatsapp-fixed {
+  background-color:#25D366;
+  color:white;
+  padding:8px 15px;
+  border-radius:8px;
+  font-weight:bold;
+  text-decoration:none;
+  transition: all 0.3s ease;
+  animation: pulse 2s infinite;
+  display:inline-flex;
+  align-items:center;
+}
+.whatsapp-top::before, .whatsapp-button::before, .whatsapp-fixed::before {
+  content: "📱";
+  margin-right: 8px;
+  font-size:1.1rem;
+}
+.whatsapp-top:hover, .whatsapp-button:hover, .whatsapp-fixed:hover { transform: scale(1.05); }
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.hero {
+  height:500px;
+  background:url('https://images.unsplash.com/photo-1580584128202-6e09a42d8478?auto=format&fit=crop&w=1650&q=80') center/cover no-repeat fixed;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  text-shadow:2px 2px 12px rgba(0,0,0,0.7);
+  text-align:center;
+}
+.hero h2 { font-family:'Montserrat',sans-serif; font-size:3rem; animation:fadeInDown 1.5s ease forwards; }
+@keyframes fadeInDown { 0% {opacity:0; transform:translateY(-40px);} 100%{opacity:1; transform:translateY(0);} }
+
+.section { padding:80px 20px; max-width:1200px; margin:auto; }
+.section h3 { text-align:center; margin-bottom:50px; font-size:2.5rem; color:#1e88e5; font-family:'Montserrat',sans-serif; }
+
+.projects { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:25px; }
+.project-card {
+  background:linear-gradient(135deg,#fff,#e3f2fd);
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:0 6px 15px rgba(0,0,0,0.15);
+  transform:translateY(50px);
+  opacity:0;
+  transition: all 0.6s ease-out, transform 0.3s;
+  cursor:pointer;
+}
+.project-card.show { transform:translateY(0); opacity:1; }
+.project-card:hover { transform:translateY(-10px) scale(1.05); box-shadow:0 10px 25px rgba(0,0,0,0.25); }
+.project-card img { width:100%; height:220px; object-fit:cover; border-bottom:3px solid #1e88e5; }
+.project-card .content { padding:25px; }
+.project-card .content h4 { margin-bottom:12px; color:#1e88e5; font-family:'Montserrat',sans-serif; }
+.project-card .content p { font-size:0.95rem; color:#555; }
+
+.services, .about, .testimonials { display:flex; flex-wrap:wrap; justify-content:space-around; gap:25px; }
+.service-card, .testimonial-card { background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1); flex:1 1 300px; transition:transform 0.3s; }
+.service-card:hover, .testimonial-card:hover { transform:scale(1.03); }
+.service-card h4, .testimonial-card h4 { color:#1e88e5; font-family:'Montserrat',sans-serif; margin-bottom:10px; }
+
+form input, form textarea { padding:12px; border-radius:8px; border:1px solid #ccc; width:100%; }
+form button { background:linear-gradient(135deg,#1e88e5,#25d366); color:white; border:none; padding:12px 25px; border-radius:8px; cursor:pointer; font-weight:bold; transition:all 0.3s ease; }
+form button:hover { transform:scale(1.05); }
+
+.whatsapp-fixed { position:fixed; bottom:25px; right:25px; font-size:18px; box-shadow:0 5px 15px rgba(0,0,0,0.25); }
+
+footer { background:linear-gradient(90deg,#1e88e5,#1565c0); color:white; text-align:center; padding:25px 0; margin-top:50px; font-weight:bold; }
+
+@media(max-width:768px){
+    nav ul { flex-direction:column; display:none; width:100%; text-align:center; background: linear-gradient(90deg,#1e88e5,#1565c0); position:absolute; top:60px; left:0; padding:10px 0; }
+    nav ul li { margin:15px 0; }
+    nav ul.show { display:flex; }
+    .menu-toggle { display:flex; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Engenharia Residencial</h1>
+  <nav>
+    <div class="menu-toggle" id="menu-toggle">
+      <span></span><span></span><span></span>
+    </div>
+    <ul id="menu">
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#sobre">Sobre Nós</a></li>
+      <li><a href="#depoimentos">Depoimentos</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+  <!-- Botão WhatsApp topo -->
+  <a href="https://wa.me/5516981848861" target="_blank" class="whatsapp-top">WhatsApp</a>
+</header>
+
+<section class="hero">
+  <h2>Transformamos Casas em Lares Modernos</h2>
+</section>
+
+<section class="section" id="projetos">
+  <h3>Nossos Projetos</h3>
+  <div class="projects">
+    <div class="project-card">
+      <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=800&q=80" alt="Projeto Sala">
+      <div class="content"><h4>Projeto de Sala</h4><p>Modernizamos salas com engenharia e conforto, combinando estética e funcionalidade.</p></div>
+    </div>
+    <div class="project-card">
+      <img src="https://images.unsplash.com/photo-1598300050053-f22e9e8b7e4f?auto=format&fit=crop&w=800&q=80" alt="Projeto Cozinha">
+      <div class="content"><h4>Projeto de Cozinha</h4><p>Otimizamos espaços, segurança e durabilidade para cozinhas modernas e práticas.</p></div>
+    </div>
+    <div class="project-card">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Projeto Quarto">
+      <div class="content"><h4>Projeto de Quarto</h4><p>Criamos quartos confortáveis e funcionais, combinando engenharia e design de interiores.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="servicos">
+  <h3>Serviços</h3>
+  <div class="services">
+    <div class="service-card"><h4>Consultoria em Engenharia</h4><p>Análise completa da estrutura da sua casa para garantir segurança e durabilidade.</p></div>
+    <div class="service-card"><h4>Projetos Personalizados</h4><p>Desenvolvemos projetos adaptados às suas necessidades e estilo de vida.</p></div>
+    <div class="service-card"><h4>Reformas e Otimização</h4><p>Planejamento de reformas para melhorar funcionalidade e estética, garantindo economia e segurança.</p></div>
+  </div>
+</section>
+
+<section class="section" id="sobre">
+  <h3>Sobre Nós</h3>
+  <div class="about">
+    <div class="service-card">
+      <p>Somos uma equipe de engenheiros e designers especializados em projetos residenciais. Com experiência em casas modernas, garantimos soluções práticas, seguras e estéticas, sempre focando na satisfação do cliente.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="depoimentos">
+  <h3>Depoimentos</h3>
+  <div class="testimonials">
+    <div class="testimonial-card"><h4>Joana S.</h4><p>"O projeto da minha sala ficou incrível! Profissionais muito competentes e atenciosos."</p></div>
+    <div class="testimonial-card"><h4>Carlos M.</h4><p>"Minha cozinha foi totalmente reformulada com eficiência e qualidade. Recomendo!"</p></div>
+  </div>
+</section>
+
+<section class="section" id="contato">
+  <h3>Contato</h3>
+  <form style="max-width:600px;margin:auto;display:flex;flex-direction:column;gap:15px;">
+    <input type="text" placeholder="Seu Nome" required>
+    <input type="email" placeholder="Seu Email" required>
+    <textarea placeholder="Sua Mensagem" rows="5" required></textarea>
+    <button type="submit">Enviar</button>
+  </form>
+  <a href="https://wa.me/5516981848861" target="_blank" class="whatsapp-button">Fale comigo no WhatsApp</a>
+</section>
+
+<footer>
+  &copy; 2025 Engenharia Residencial.
